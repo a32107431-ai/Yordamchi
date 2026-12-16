@@ -14,6 +14,10 @@ jobs:
           gradle-version: 8.7
       - run: unzip -q UzbekAssistant.zip
       - run: echo '<resources><string name="app_name">Yordamchi</string></resources>' > UzbekAssistant/app/src/main/res/values/strings.xml
+      - run: |
+          mkdir -p UzbekAssistant/app/src/main/res/mipmap-xxxhdpi
+          cp icon.png UzbekAssistant/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+          grep -q 'android:icon' UzbekAssistant/app/src/main/AndroidManifest.xml || sed -i 's|<application |<application android:icon="@mipmap/ic_launcher" |' UzbekAssistant/app/src/main/AndroidManifest.xml
       - run: cd UzbekAssistant && gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
